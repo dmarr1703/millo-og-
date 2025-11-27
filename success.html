@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful - Millo</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .success-card {
+      background: #1a1a1a;
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      padding: 48px;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+      animation: slideUp 0.5s ease;
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .success-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      animation: scaleIn 0.6s ease 0.2s both;
+    }
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+    .btn {
+      background: #d4af37;
+      color: #000;
+      padding: 12px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      margin: 8px;
+    }
+    .btn:hover {
+      background: #b8972e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #d4af37;
+      border: 2px solid #d4af37;
+    }
+    .btn-secondary:hover {
+      background: #d4af37;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="success-card">
+    <div class="success-icon">
+      <i class="fas fa-check text-white text-5xl"></i>
+    </div>
+    
+    <h1 class="text-4xl font-bold mb-4" style="color: #10b981;">Payment Successful!</h1>
+    <p class="text-xl text-gray-300 mb-6">Thank you for your purchase from Millo</p>
+    
+    <div class="bg-gray-800 rounded-lg p-6 mb-8">
+      <p class="text-gray-400 mb-2">Order Confirmation</p>
+      <p class="text-sm text-gray-500 mb-4" id="session-id">Session ID: Loading...</p>
+      <p class="text-lg">A confirmation email has been sent to your registered email address.</p>
+      <p class="text-sm text-gray-400 mt-4">Your order will be processed shortly and you'll receive shipping updates.</p>
+    </div>
+
+    <div class="space-y-4">
+      <div>
+        <a href="index.html" class="btn">
+          <i class="fas fa-home mr-2"></i>
+          Return to Homepage
+        </a>
+      </div>
+      <div>
+        <a href="index.html#orders" class="btn btn-secondary">
+          <i class="fas fa-box mr-2"></i>
+          View My Orders
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-8 border-t border-gray-700">
+      <p class="text-sm text-gray-400">
+        <i class="fas fa-headset mr-2"></i>
+        Need help? Contact our support team at <strong class="text-yellow-400"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7605030606190402361b1f1a1a195815191b">[email&#160;protected]</a></strong>
+      </p>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Get session ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionId = urlParams.get('session_id');
+    
+    if (sessionId) {
+      document.getElementById('session-id').textContent = `Session ID: ${sessionId}`;
+    }
+
+    // Optional: Verify payment with backend
+    async function verifyPayment() {
+      if (!sessionId) return;
+      
+      try {
+        // You can add an API call here to verify the payment
+        console.log('Payment verified:', sessionId);
+      } catch (error) {
+        console.error('Verification error:', error);
+      }
+    }
+
+    verifyPayment();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"9a5419070ffcab36","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"version":"2025.9.1","token":"4edd5f8ec12a48cfa682ab8261b80a79"}' crossorigin="anonymous"></script>
+</body>
+</html>
